@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayes – návod krok za krokem</title>
+<style>
+  :root { --acc: #b8ef7a; --ink: #f4f6f1; --ink2: rgba(244,246,241,.74); --line: rgba(255,255,255,.11); color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f1420; color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 34px; line-height: 1.1; margin: 0 0 8px; }
+  .lead { color: var(--ink2); margin: 0 0 28px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  nav a { color: var(--ink); text-decoration: none; background: rgba(255,255,255,.07); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; font-size: 14px; }
+  section { background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; margin: 0 0 16px; }
+  h2 { margin: 0 0 12px; font-size: 21px; }
+  h2 span { color: var(--acc); margin-right: 8px; }
+  h3 { font-size: 16px; margin: 18px 0 6px; color: var(--ink2); text-transform: uppercase; letter-spacing: .06em; }
+  ol, ul { padding-left: 22px; margin: 8px 0; } li { margin: 6px 0; }
+  code { background: rgba(255,255,255,.09); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+  .big { display: block; font-size: 18px; margin: 10px 0; padding: 12px 14px; border-radius: 12px; background: rgba(184,239,122,.12); color: var(--acc); }
+  .warn { border-left: 3px solid #ff7a7a; padding: 6px 12px; background: rgba(255,122,122,.08); border-radius: 6px; }
+  a { color: var(--acc); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  td { border-top: 1px solid var(--line); padding: 10px 6px; vertical-align: top; }
+  td:first-child { font-weight: 700; width: 32%; }
+</style>
+</head>
+<body>
+<main>
+<h1>Hayes – návod krok za krokem</h1>
+<p class="lead">Tichá trenérka návyků a jídla bez umělé inteligence. Běží jen v prohlížeči telefonu, bez počítače, serveru i klíčů, funguje offline. Zdarma na GitHub Pages. Data každého zůstávají jen v jeho telefonu.</p>
+<nav>
+  <a href="#s1">1 Místně</a><a href="#s2">2 GitHub</a><a href="#s3">3 Pages</a><a href="#s4">4 Telefon</a>
+  <a href="#s5">5 Aktualizace</a><a href="#s6">6 Zálohy</a><a href="#s7">7 Obrázky</a><a href="#s8">8 Problémy</a><a href="#s9">9 Psaní a kalkulačka</a>
+</nav>
+
+<section id="s1">
+  <h2><span>1</span>Vyzkoušej si ji na počítači</h2>
+  <p>Dvojklik na <code>index.html</code> <b>nestačí</b> – service worker a moduly potřebují adresu <code>http://</code>.</p>
+  <ol>
+    <li>Nainstaluj <a href="https://nodejs.org">Node.js</a> (verze LTS), pokud ho nemáš.</li>
+    <li>Otevři složku <code>ODKA</code>, klikni do adresního řádku Průzkumníka, napiš <code>cmd</code> a Enter.</li>
+    <li>Napiš <code>node serve.js</code> a Enter.</li>
+    <li>V prohlížeči otevři <b>http://localhost:8080/</b>. Zastavíš to <code>Ctrl + C</code>.</li>
+  </ol>
+  <p>Testy: <code>node --test tests/</code>. Ukázka bez ukládání: <code>http://localhost:8080/?demo=day</code> nebo <code>?demo=night</code>.</p>
+</section>
+
+<section id="s2">
+  <h2><span>2</span>Účet na GitHubu a repozitář „odka“</h2>
+  <ol>
+    <li>Na <a href="https://github.com">github.com</a> klikni <b>Sign up</b> a vyplň e-mail, heslo a uživatelské jméno (bude v adrese aplikace).</li>
+    <li>Vpravo nahoře <b>+</b> → <b>New repository</b>.</li>
+    <li><b>Repository name:</b> <code>odka</code>, nech <b>Public</b>, klikni <b>Create repository</b>.</li>
+  </ol>
+  <h3>Varianta A – přes web</h3>
+  <ol>
+    <li>V repozitáři klikni na <b>uploading an existing file</b>.</li>
+    <li>Ve složce <code>ODKA</code> označ <b>všechno uvnitř</b> (<code>Ctrl + A</code>) a přetáhni do prohlížeče.</li>
+    <li>Dole <b>Commit changes</b>.</li>
+  </ol>
+  <p class="warn"><code>index.html</code> musí být <b>přímo v kořeni</b> repozitáře, ne ve složce <code>ODKA/</code>. Složky <code>screenshots</code> a <code>tools</code> nahrávat nemusíš.</p>
+  <h3>Varianta B – GitHub Desktop</h3>
+  <ol>
+    <li>Stáhni <a href="https://desktop.github.com">GitHub Desktop</a> a přihlaš se.</li>
+    <li><b>File → Add local repository</b> → složka <code>ODKA</code> (když nabídne „create a repository“, potvrď).</li>
+    <li>Vlevo dole popis „první verze“ → <b>Commit to main</b>.</li>
+    <li><b>Publish repository</b>, název <code>odka</code>, <b>odškrtni</b> „Keep this code private“.</li>
+  </ol>
+</section>
+
+<section id="s3">
+  <h2><span>3</span>Zapnutí GitHub Pages</h2>
+  <ol>
+    <li>V repozitáři <b>Settings</b> → vlevo <b>Pages</b>.</li>
+    <li><b>Source:</b> Deploy from a branch.</li>
+    <li><b>Branch:</b> <code>main</code>, složka <code>/ (root)</code> → <b>Save</b>.</li>
+    <li>Počkej 1–3 minuty a obnov stránku. Objeví se adresa:</li>
+  </ol>
+  <span class="big">https://USERNAME.github.io/odka/</span>
+  <p>Místo <code>USERNAME</code> tvoje jméno na GitHubu. Tuhle adresu pošli kamarádům.</p>
+</section>
+
+<section id="s4">
+  <h2><span>4</span>Instalace do telefonu</h2>
+  <h3>Android (Chrome)</h3>
+  <ol>
+    <li>Otevři adresu v <b>Chrome</b>.</li>
+    <li>Lišta „Přidat na plochu“, nebo <b>⋮</b> → <b>Přidat na plochu / Instalovat aplikaci</b>.</li>
+  </ol>
+  <h3>iPhone (Safari)</h3>
+  <ol>
+    <li>Otevři adresu v <b>Safari</b> (ne v Instagramu ani Chrome).</li>
+    <li><b>Sdílet</b> (čtvereček se šipkou) → <b>Přidat na plochu</b> → <b>Přidat</b>.</li>
+  </ol>
+  <p class="warn">Na iPhonu používej Hayes <b>jen z ikony na ploše</b>. V samotném Safari může iPhone data po 7 dnech bez používání smazat.</p>
+  <p>Data zůstávají jen v daném telefonu. Nikam se neposílají.</p>
+</section>
+
+<section id="s5">
+  <h2><span>5</span>Aktualizace</h2>
+  <ol>
+    <li>V <code>sw.js</code> zvyš verzi: <code>odka-v2</code> → <code>odka-v3</code> (příště v4…).</li>
+    <li>Nahraj změněné soubory (web: <b>Add file → Upload files</b>; Desktop: <b>Commit</b> + <b>Push origin</b>).</li>
+    <li>Počkej 1–3 minuty.</li>
+    <li>V telefonu aplikaci zavři a otevři – <b>klidně dvakrát</b>. Poprvé se stáhne, podruhé se ukáže.</li>
+  </ol>
+  <p>Data uživatelů se aktualizací nesmažou.</p>
+</section>
+
+<section id="s6">
+  <h2><span>6</span>Zálohy a varování</h2>
+  <ul>
+    <li class="warn">Smazání dat prohlížeče / webu = smazání všech záznamů.</li>
+    <li><b>Nastavení → Záloha → Uložit zálohu</b> stáhne soubor <code>.json</code>. Ulož si ho do cloudu.</li>
+    <li><b>Obnovit zálohu</b> soubor zkontroluje a před přepsáním se zeptá.</li>
+    <li><b>Smazat vše</b> se ptá dvakrát. Vrátit to jde jen ze zálohy.</li>
+    <li>Nový telefon: na starém Uložit zálohu, na novém Obnovit zálohu.</li>
+  </ul>
+</section>
+
+<section id="s7">
+  <h2><span>7</span>Autorská práva a malované pozadí</h2>
+  <p>Fotky v <code>img/bg-*.jpg</code> jsou z internetu. <b>Nejsou naše</b> a nemáme k nim licenci. Pro čisté svědomí:</p>
+  <ol>
+    <li>Smaž z repozitáře <code>bg-morning.jpg</code>, <code>bg-day.jpg</code>, <code>bg-afternoon.jpg</code>, <code>bg-coast.jpg</code>, <code>bg-night.jpg</code> (ve složce <code>img</code>).</li>
+    <li>Zvyš verzi v <code>sw.js</code> (bod 5).</li>
+  </ol>
+  <p>Aplikace pak sama použije vlastní malované pozadí. Ručně: <b>Nastavení → Pozadí → Malované</b>. Nebo dej vlastní obrázky se stejnými názvy (na výšku, ideálně 1170–1290 px na šířku, pod 400 kB).</p>
+</section>
+
+<section id="s8">
+  <h2><span>8</span>Když něco nejde</h2>
+  <table>
+    <tr><td>404 na GitHub Pages</td><td>Počkej pár minut. <code>index.html</code> musí být v kořeni, Pages na <b>main / (root)</b>, repozitář přesně <code>odka</code> a adresa končí <code>/odka/</code>.</td></tr>
+    <tr><td>Stará verze</td><td>Zvýšil jsi verzi v <code>sw.js</code>? Zavři aplikaci úplně a otevři dvakrát. Nouzově smaž data webu – <b>nejdřív záloha!</b></td></tr>
+    <tr><td>Nejde nainstalovat</td><td>Musí to být <code>https://</code>. iPhone jen Safari, Android Chrome přes ⋮. V Instagramu / Messengeru instalace nefunguje – otevři odkaz v normálním prohlížeči.</td></tr>
+    <tr><td>Na PC nejde dvojklikem</td><td>Spusť <code>node serve.js</code> (bod 1).</td></tr>
+    <tr><td>Připomínky nezvoní</td><td>Web sám zvonit neumí. Hayes ukáže, co chybí, když ji otevřeš (12, 17, 21 h). Budík: <b>Nastavení → Připomínky → Jak si nastavit budík</b>.</td></tr>
+    <tr><td>Zmizela data</td><td>Smazaná data prohlížeče nebo iPhone bez ikony na ploše. Obnov ze zálohy.</td></tr>
+    <tr><td>Hayes nerozumí</td><td>Piš krátce a česky, třeba „splnil jsem čtení“. Diakritika ani překlepy nevadí. Když neví, nabídne tlačítka s tím, co umí.</td></tr>
+  </table>
+</section>
+
+<section id="s9">
+  <h2><span>9</span>Psaní s Hayes a kalkulačka</h2>
+  <p>Na stránce <b>Dnes</b> je pole <b>Napiš Hayes…</b> Nejde o umělou inteligenci, ale o přes 250 předem napsaných situací. Všechno běží v telefonu a nic se nikam neposílá. Diakritika, velká písmena ani menší překlepy nevadí.</p>
+  <ul>
+    <li><b>Odškrtnout návyk:</b> „splnil jsem čtení“, „dneska jsem cvičil a četl“. Zrušit: „zruš čtení“.</li>
+    <li><b>Zapsat jídlo:</b> „snědl jsem 2 vejce“, „dal jsem si rohlík“. Množství jde napsat i slovem („dvě“, „půl“).</li>
+    <li><b>Zeptat se:</b> „kolik kalorií má banán“, „co mi zbývá“, „jaká je moje série“.</li>
+    <li><b>Těžký den:</b> „mám těžký den“ / „zruš těžký den“.</li>
+    <li><b>Zpět:</b> po každé změně je tlačítko <b>Zpět</b>, nebo napiš „zpět“.</li>
+    <li>Pozdravy, únava, stres, vtipy, motivace… Hayes odpoví po svém. <b>Smaž chat</b> konverzaci vymaže.</li>
+    <li>Nad polem je vidět jen poslední výměna, ať návyky zůstanou na očích. Starší zprávy schovává tlačítko <b>Historie</b>.</li>
+  </ul>
+  <h3>Kolik jíst</h3>
+  <p>Kalkulačku otevřeš v <b>Jídlo → Kolik mám jíst?</b>, v <b>Nastavení → Denní cíle jídla → Spočítat podle postavy</b> nebo napsáním „kalkulačka“. Vyplň pohlaví, věk, výšku, váhu, pohyb a cíl. Výpočet používá vzorec Mifflin-St Jeor a nikdy nejde pod bezpečné minimum (1500 kcal muži, 1200 kcal ženy). <b>Použít jako cíl</b> nastaví denní kcal a bílkoviny.</p>
+  <p class="warn">Je to orientační odhad, ne lékařská rada. Kdo ještě roste, nemá držet dietu bez lékaře.</p>
+</section>
+</main>
+</body>
+</html>

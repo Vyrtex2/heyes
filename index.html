@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hayes</title>
+  <meta name="description" content="Hayes – tichá trenérka návyků. Návyky, jídlo, plán a čas, vše jen v tvém telefonu.">
+  <meta name="theme-color" content="#0d1636">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hayes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="bg" aria-hidden="true"><img class="bgl" alt="" decoding="async"><img class="bgl" alt="" decoding="async"></div>
+  <div id="veil" aria-hidden="true"></div>
+
+  <div id="pages">
+    <section class="page" id="p-home" aria-label="Domů">
+      <div class="scroll"><div class="greet" id="greet"></div><div id="homeExtra"></div></div>
+      <div id="reply" hidden></div>
+      <button type="button" id="chatBtn" class="round" data-act="chat-open" aria-label="Otevřít chat s Hayes"><svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></button>
+      <button type="button" id="foodBtn" class="round" data-act="add-meal" aria-label="Přidat jídlo"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div id="chat" aria-hidden="true">
+        <div class="ch"><div><h1>Hayes</h1><small>Všechno, co sis s Hayes napsal</small></div><button type="button" class="x" data-act="chat-close" aria-label="Zavřít chat"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+        <div id="hist" aria-live="polite"></div>
+        <div id="chips" class="chips"></div>
+        <form id="askbar" autocomplete="off"><div id="bar"><input id="ask" name="q" maxlength="200" placeholder="Napiš Hayes…" enterkeyhint="send" aria-label="Zpráva pro Hayes" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false"><button type="submit" id="send" aria-label="Odeslat"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></form>
+      </div>
+    </section>
+    <section class="page" id="p-food" aria-label="Jídlo"><div class="scroll"></div></section>
+    <section class="page" id="p-habits" aria-label="Návyky"><div class="scroll"></div></section>
+    <section class="page" id="p-plan" aria-label="Plán"><div class="scroll"></div></section>
+    <section class="page" id="p-time" aria-label="Čas"><div class="scroll"></div></section>
+  </div>
+
+  <div id="login" hidden></div>
+
+  <nav id="tabbar" aria-label="Hlavní menu">
+    <button type="button" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg>Domů</button>
+    <button type="button" data-tab="food"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" opacity=".45"/><path d="M12 4a8 8 0 0 1 7.6 10.5"/></svg>Jídlo</button>
+    <button type="button" data-tab="habits"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>Návyky</button>
+    <button type="button" data-tab="plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Plán</button>
+    <button type="button" data-tab="time"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Čas</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status"></div>
+  <div id="sheet" class="sheet" hidden></div>
+
+  <noscript><p style="position:relative;z-index:2;padding:24px;color:#fff">Hayes potřebuje zapnutý JavaScript.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
